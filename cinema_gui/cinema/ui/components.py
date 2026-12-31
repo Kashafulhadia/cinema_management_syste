@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Any
 import customtkinter as ctk
 from PIL import Image, ImageTk
 
-from ..models import Movie
+from ..logic import Movie
 from . import artwork, theme
 
 if TYPE_CHECKING:

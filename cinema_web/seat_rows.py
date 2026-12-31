@@ -1,9 +1,7 @@
 """Prepares the seats of a show for the page."""
 from dataclasses import dataclass
 
-from cinema.models import Show
-from cinema.seat_view import SeatView
-from cinema.services import CatalogService
+from cinema.logic import CatalogService, SeatView, Show
 
 AISLE_FROM = 8              # halls with this many seats in a row get a middle aisle
 

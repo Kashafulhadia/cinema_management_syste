@@ -10,8 +10,7 @@ from typing import Any
 
 from flask import Flask, Response, abort, flash, g, redirect, request, session, url_for
 
-from cinema.database import Database
-from cinema.models import User
+from cinema.logic import Database, User
 
 MAX_FAILED_LOGINS = 8
 FAILED_LOGIN_WINDOW = 15 * 60       # seconds

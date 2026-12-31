@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import customtkinter as ctk
 from PIL import ImageTk
 
-from ..models import Movie, format_date, format_time
+from ..logic import Movie, format_date, format_time
 from . import artwork, theme
 from .components import (Banner, CardGrid, MovieCard, Paragraph, clear_frame, danger_button, panel, primary_button,
                          scroll_area, secondary_button, text)

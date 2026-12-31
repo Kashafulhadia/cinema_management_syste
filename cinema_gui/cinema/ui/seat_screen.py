@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING, Any
 import customtkinter as ctk
 
 from ..config import MAX_SEATS_PER_BOOKING
-from ..models import format_date, format_time, money
+from ..logic import format_date, format_time, money
 from . import theme
 from .components import clear_frame, panel, primary_button, secondary_button, text
 from .seat_map import SeatMap, seat_legend

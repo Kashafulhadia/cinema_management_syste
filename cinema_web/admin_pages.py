@@ -5,7 +5,7 @@ from typing import Any
 from flask import Blueprint, flash, g, redirect, render_template, request, url_for
 
 from cinema.config import CERTIFICATES, GENRES
-from cinema.errors import NotFoundError, ValidationError
+from cinema.logic import NotFoundError, ValidationError
 
 from .seat_rows import seat_rows
 from .security import login_required

@@ -3,9 +3,8 @@ from typing import TYPE_CHECKING, Any
 
 import customtkinter as ctk
 
-from ..errors import BookingError, PaymentError, ValidationError
-from ..models import format_date, format_time, money
-from ..payments import CardPayment, CashPayment, WalletPayment
+from ..logic import (BookingError, CardPayment, CashPayment, PaymentError, ValidationError, WalletPayment,
+                     format_date, format_time, money)
 from . import artwork, theme
 from .components import (Banner, Paragraph, clear_frame, entry, panel, picture, primary_button,
                          secondary_button, text)

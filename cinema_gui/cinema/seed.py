@@ -1,10 +1,8 @@
 """Sample data for a new database."""
 from datetime import date, datetime, timedelta
 
-from .database import Database
-from .models import Show
+from .logic import Database, Services, Show
 from .sample_movies import COMING_SOON, MOVIES
-from .services import Services
 
 ADMIN_LOGIN = ("admin", "admin123")
 CUSTOMER_LOGIN = ("ali", "cinema123")

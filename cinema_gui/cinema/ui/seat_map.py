@@ -11,7 +11,7 @@ from typing import Any
 import customtkinter as ctk
 from PIL import ImageTk
 
-from ..models import Show
+from ..logic import Show
 from . import artwork, theme
 from .components import clear_frame, text
 

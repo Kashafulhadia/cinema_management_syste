@@ -42,8 +42,8 @@ cinema_gui/        a separate graphical program, see cinema_gui/README.md
 
 ## Web version (cinema_web)
 
-The same cinema in a browser. It uses the classes of `cinema_gui/cinema` (services, payments, database),
-so only the pages are new.
+The same cinema in a browser. All its logic comes from one file,
+`cinema_gui/cinema/logic.py`, which the desktop app uses too. Only the pages are new.
 
 Run it on your computer, then open http://127.0.0.1:8000:
 

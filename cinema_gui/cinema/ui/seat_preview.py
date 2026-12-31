@@ -16,8 +16,8 @@ from typing import Any
 import customtkinter as ctk
 from PIL import Image, ImageDraw, ImageFilter, ImageTk
 
-from ..models import Hall, Movie, Show
-from ..seat_view import AISLE, FIRST_ROW, ROW_DEPTH, SCREEN_BOTTOM, SCREEN_SHAPE, SEAT_WIDTH, STEP, HallSize, SeatView
+from ..logic import (AISLE, FIRST_ROW, ROW_DEPTH, SCREEN_BOTTOM, SCREEN_SHAPE, SEAT_WIDTH, STEP, Hall,
+                     HallSize, Movie, SeatView, Show)
 from . import artwork, motion, theme
 from .components import clear_frame, text
 

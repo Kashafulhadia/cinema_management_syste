@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import customtkinter as ctk
 
 from ..config import GENRES
-from ..models import Movie, Show, format_date, format_time, money
+from ..logic import Movie, Show, format_date, format_time, money
 from . import artwork, theme
 from .components import (Banner, CardGrid, MovieCard, Paragraph, clear_frame, dropdown, entry, panel,
                          picture, primary_button, secondary_button, scroll_area, text)

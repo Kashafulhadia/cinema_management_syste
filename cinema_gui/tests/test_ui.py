@@ -9,10 +9,8 @@ import customtkinter as ctk
 from panda3d.core import Point2, Point3, TextureStage
 from PIL import Image
 
-from cinema.database import Database
-from cinema.seat_view import SeatView
+from cinema.logic import Database, SeatView, Services
 from cinema.seed import ADMIN_LOGIN, CUSTOMER_LOGIN, prepare_sample_data
-from cinema.services import Services
 from cinema.ui import artwork, motion
 from cinema.ui.app import ADMIN_MENU, MENU, SCREENS, CinemaApp
 from cinema.ui.auth_screen import AuthScreen

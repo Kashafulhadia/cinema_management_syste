@@ -6,14 +6,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from cinema.config import POSTER_DIR
-from cinema.database import Database
-from cinema.errors import BookingError, NotFoundError, PaymentError, PermissionDenied, ValidationError
-from cinema.payments import CardPayment, CashPayment, WalletPayment
+from cinema.logic import (BookingError, CardPayment, CashPayment, Database, Hall, HallSize, NotFoundError,
+                          PaymentError, PermissionDenied, SeatView, Services, ValidationError, WalletPayment,
+                          hash_password)
 from cinema.seed import prepare_sample_data
 from cinema.ui import artwork
-from cinema.models import Hall
-from cinema.seat_view import HallSize, SeatView
-from cinema.services import Services, hash_password
 
 NOW = datetime(2026, 12, 5, 10, 0)
 HASHED = hash_password("password1")      # hashing is slow on purpose, so do it once

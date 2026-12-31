@@ -4,7 +4,7 @@ from typing import Any
 
 from flask import Blueprint, current_app, flash, g, redirect, render_template, request, session, url_for
 
-from cinema.errors import ValidationError
+from cinema.logic import ValidationError
 
 from .security import sign_in
 
@@ -13,7 +13,8 @@ pages = Blueprint("auth", __name__)
 
 def _visitor_address() -> str:
     """Render's network (Cloudflare) puts the real address of the visitor in this header."""
-    return request.headers.get("CF-Connecting-IP") or request.remote_addr or ""
+    header = request.headers.get("CF-Connecting-IP") if current_app.config["BEHIND_CLOUDFLARE"] else None
+    return header or request.remote_addr or ""
 
 
 def _after_sign_in(user: Any) -> Any:

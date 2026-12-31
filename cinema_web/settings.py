@@ -30,6 +30,7 @@ def load_settings() -> dict:
         "ADMIN_PASSWORD": admin_password or LOCAL_ADMIN_PASSWORD,
         "DATABASE": os.environ.get("CINEMA_DB", str(WEB_DIR / "web.db")),
         "CLOCK": pakistan_now,
+        "BEHIND_CLOUDFLARE": online,        # only then can its address header be trusted
         "SESSION_COOKIE_SECURE": online,
         "SESSION_COOKIE_HTTPONLY": True,
         "SESSION_COOKIE_SAMESITE": "Lax",

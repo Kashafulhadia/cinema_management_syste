@@ -14,11 +14,8 @@ from .settings import load_settings     # first: it makes the cinema package imp
 
 from cinema import seed
 from cinema.config import MAX_SEATS_PER_BOOKING, POSTER_DIR
-from cinema.database import Database
-from cinema.errors import CinemaError, NotFoundError, PermissionDenied
-from cinema.models import format_date, format_time, money
-from cinema.services import Services
-
+from cinema.logic import (CinemaError, Database, NotFoundError, PermissionDenied, Services, format_date,
+                          format_time, money)
 from . import admin_pages, auth_pages, customer_pages, security
 
 YEAR_OF_SECONDS = 31_536_000

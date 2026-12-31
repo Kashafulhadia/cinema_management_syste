@@ -3,9 +3,8 @@ import sqlite3
 import sys
 
 from cinema.config import DATABASE_PATH
-from cinema.database import Database
+from cinema.logic import Database, Services
 from cinema.seed import prepare_sample_data
-from cinema.services import Services
 
 
 def main() -> int:

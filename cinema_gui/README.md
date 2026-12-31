@@ -35,14 +35,9 @@ cinema_gui/
   tools/make_assets.py       draws those pictures again if you change the design
   cinema/
     config.py                settings: name, prices, refund rules, limits
-    models.py                User, Movie, Hall, Show, Booking
-    errors.py                errors that are shown to the user
-    validation.py            checks for typed text
-    payments.py              PaymentMethod and its card, wallet and cash classes
-    database.py              all SQL
-    services.py              all business rules
+    logic.py                 ALL the logic in one file, with OOP and UI comments:
+                             errors, checks, models, payments, database, services, seat view
     seed.py                  sample accounts, halls, shows and bookings
-    seat_view.py             what a customer sees from a seat (distance, position, angle)
     sample_movies.py         sample movies
     ui/
       theme.py               colours and fonts
@@ -66,12 +61,12 @@ cinema_gui/
 ```
 
 A screen calls a service, the service checks the rules, and the database stores the result:
-`ui` -> `services.py` -> `database.py`
+`ui` -> `Services` -> `Database` (both in `logic.py`)
 
 ## Good to know
 
 - **Refunds:** 100% a day or more before the show, 75% from 3 hours, 50% from 1 hour, then nothing.
-- **Your view from this seat:** `seat_view.py` works out the distance, the position and the angle from the row and
+- **Your view from this seat:** `SeatView` in `logic.py` works out the distance, the position and the angle from the row and
   the column. `seat_preview.py` draws the picture with Pillow and explains how in its first lines. The distances
   are approximate.
 - **360 degree hall:** hold a mouse button and drag to turn, use the wheel to zoom, click a seat. **View from**

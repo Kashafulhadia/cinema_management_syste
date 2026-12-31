@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 import customtkinter as ctk
 
 from ..config import CERTIFICATES, GENRES
-from ..models import Booking, Hall, Movie, Show, format_date, format_time, money
+from ..logic import Booking, Hall, Movie, Show, format_date, format_time, money
 from . import artwork, theme
 from .booking_screens import ask_to_cancel
 from .components import (Banner, ConfirmPopup, FormPopup, Paragraph, Table, clear_frame, dropdown, panel,

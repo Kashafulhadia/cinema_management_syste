@@ -9,9 +9,7 @@ import customtkinter as ctk
 from PIL import ImageTk
 
 from ..config import APP_NAME, ASSETS_DIR
-from ..errors import CinemaError
-from ..models import Movie, User
-from ..services import Services
+from ..logic import CinemaError, Movie, Services, User
 from . import artwork, theme
 from .admin_screen import AdminScreen
 from .auth_screen import AuthScreen

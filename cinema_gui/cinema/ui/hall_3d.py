@@ -26,9 +26,8 @@ from panda3d.core import (AmbientLight, AntialiasAttrib, Camera, CardMaker, Coll
                           CollisionTraverser, DirectionalLight, Geom, Point3, GeomNode, GeomTriangles, GeomVertexData,
                           GeomVertexFormat, GeomVertexWriter, NodePath, PerspectiveLens, PointLight, Texture, TextNode, TextureStage,
                           WindowProperties, loadPrcFileData)
-
-from ..models import Show
-from ..seat_view import AISLE, EYE_HEIGHT, ROW_DEPTH, SCREEN_BOTTOM, SCREEN_SHAPE, SEAT_WIDTH, STEP, HallSize
+from ..logic import (AISLE, EYE_HEIGHT, ROW_DEPTH, SCREEN_BOTTOM, SCREEN_SHAPE, SEAT_WIDTH, STEP, HallSize,
+                     Show)
 from . import artwork, motion, theme
 
 if sys.platform != "win32":             # the picture is placed inside the Tkinter window the Windows way

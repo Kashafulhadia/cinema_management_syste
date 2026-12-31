@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 import customtkinter as ctk
 
-from ..models import Booking, format_date, format_time, money
+from ..logic import Booking, format_date, format_time, money
 from . import artwork, theme
 from .components import (Banner, ConfirmPopup, Paragraph, Table, clear_frame, danger_button, entry, panel, picture, primary_button,
                          secondary_button, scroll_area, text)

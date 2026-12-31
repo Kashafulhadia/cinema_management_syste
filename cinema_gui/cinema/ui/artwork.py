@@ -9,7 +9,7 @@ import customtkinter as ctk
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from ..config import APP_NAME, ASSETS_DIR, POSTER_DIR
-from ..models import Booking, Movie, format_date, format_time, money
+from ..logic import Booking, Movie, format_date, format_time, money
 from . import theme
 
 CARD_SIZE = (360, 540)       # posters on the movie cards, in pixels

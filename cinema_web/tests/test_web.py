@@ -107,10 +107,12 @@ class Accounts(WebTest):
         for _ in range(MAX_FAILED_LOGINS):
             self.log_in(password="wrong")
         self.client.environ_base["HTTP_CF_CONNECTING_IP"] = "203.0.113.9"
+        self.assertIn("Too many", self.log_in().text)       # anyone can send this header to a plain server
+        self.app.config["BEHIND_CLOUDFLARE"] = True
         self.assertIn("Ali Raza", self.log_in().text)
 
     def test_same_username_at_the_same_moment(self):
-        with mock.patch("cinema.services.AuthService.sign_up", side_effect=sqlite3.IntegrityError):
+        with mock.patch("cinema.logic.AuthService.sign_up", side_effect=sqlite3.IntegrityError):
             page = self.post("/signup", {"full_name": "Hina", "username": "hina", "password": "longenough"})
         self.assertIn("username is taken", page.text)
 

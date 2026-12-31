@@ -5,10 +5,8 @@ from typing import Any
 from flask import Blueprint, flash, g, redirect, render_template, request, session, url_for
 
 from cinema.config import MAX_SEATS_PER_BOOKING
-from cinema.errors import BookingError, CinemaError, PaymentError, ValidationError
-from cinema.models import Show
-from cinema.payments import CardPayment, CashPayment, PaymentMethod, WalletPayment
-
+from cinema.logic import (BookingError, CardPayment, CashPayment, CinemaError, PaymentError, PaymentMethod,
+                          Show, ValidationError, WalletPayment)
 from .seat_rows import seat_rows
 from .security import login_required
 
