@@ -1,0 +1,8 @@
+{% extends "admin/layout.html" %}{% from "macros.html" import token with context %}{% block title %}Admin halls{% endblock %}
+{% block admin %}
+<div class="head"><h1>Halls</h1><a class="button" href="{{ url_for('admin.edit_hall') }}">Add hall</a></div>
+<p class="muted">The seats of a hall can be changed only when it has no upcoming shows.</p>
+<div class="table"><table><thead><tr><th>Hall</th><th>Rows</th><th>Seats per row</th><th>VIP rows</th><th>Total seats</th><th><span class="hidden">Actions</span></th></tr></thead>
+<tbody>{% for h in halls %}<tr><td><strong>{{ h.name }}</strong></td><td>{{ h.rows }}</td><td>{{ h.cols }}</td><td>{{ h.vip_rows }}</td><td>{{ h.seats|length }}</td>
+<td class="buttons"><a class="button plain small" href="{{ url_for('admin.edit_hall', hall_id=h.id) }}">Edit</a> <form method="post" action="{{ url_for('admin.delete_hall', hall_id=h.id) }}" data-confirm="Delete {{ h.name }}?">{{ token() }}<button class="button danger small">Delete</button></form></td></tr>{% else %}<tr><td colspan="6">No halls yet. Add the first one.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

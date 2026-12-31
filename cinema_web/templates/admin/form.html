@@ -1,0 +1,13 @@
+{% extends "admin/layout.html" %}{% from "macros.html" import token with context %}{% block title %}{{ title }}{% endblock %}
+{% block admin %}
+<section class="panel narrow"><h1>{{ title }}</h1>
+<form method="post">{{ token() }}
+{% for name, label, kind, options in fields %}
+  <label for="{{ name }}">{{ label }}</label>
+  {% if kind == 'select' %}<select id="{{ name }}" name="{{ name }}">{% for value, text in options %}<option value="{{ value }}"{{ ' selected' if value == values[name] }}>{{ text }}</option>{% endfor %}</select>
+  {% elif kind == 'textarea' %}<textarea id="{{ name }}" name="{{ name }}" rows="4" maxlength="500">{{ values[name] }}</textarea>
+  {% else %}<input id="{{ name }}" name="{{ name }}" type="{{ kind }}" value="{{ values[name] }}">{% endif %}
+{% endfor %}
+  <p class="actions"><button class="button">Save</button><a class="button plain" href="{{ back }}">Go back</a></p>
+</form></section>
+{% endblock %}

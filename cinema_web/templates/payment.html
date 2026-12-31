@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "macros.html" import token, poster with context %}
+{% block title %}Payment{% endblock %}
+{% block content %}
+<h1>Payment</h1>
+<div class="two">
+  <form class="panel pay" method="post" action="{{ url_for('customer.pay', show_id=show.id) }}">
+    {{ token() }}{% for seat in seats %}<input type="hidden" name="seats" value="{{ seat }}">{% endfor %}
+    {% set current = form.method if form.method in methods else 'Card' %}
+    <fieldset class="methods"><legend>How do you want to pay?</legend>
+      {% for name in methods %}<label><input type="radio" name="method" value="{{ name }}"{{ ' checked' if name == current }}><span>{{ name }}</span></label>{% endfor %}
+    </fieldset>
+    <div data-method="Card">
+      <label for="card_number">Card number (16 digits)</label>
+      <input id="card_number" name="card_number" inputmode="numeric" autocomplete="off" maxlength="23">
+      <p class="hint">Do not use a real card. For practice, use 4242 4242 4242 4242.</p>
+      <label for="card_holder">Name on card</label>
+      <input id="card_holder" name="card_holder" autocomplete="off" maxlength="40" value="{{ form.card_holder }}">
+    </div>
+    <div data-method="Wallet">
+      <label for="phone">Mobile number</label>
+      <input id="phone" name="phone" inputmode="tel" autocomplete="off" maxlength="15" placeholder="0300-1234567" value="{{ form.phone }}">
+    </div>
+    <p data-method="Cash">Pay at the counter before the show starts.</p>
+    <button class="button wide">Confirm booking</button>
+    <p class="hint">This is a practice payment. No money is taken and the card number is not saved.</p>
+  </form>
+  <aside class="panel summary">
+    {{ poster(show.movie) }}
+    <h2>{{ show.movie.title }}</h2>
+    <p>{{ show.starts_at|day }}, {{ show.starts_at|clock }}<br>{{ show.hall.name }} hall</p>
+    <p>Seats <strong>{{ seats|join(', ') }}</strong></p>
+    <p class="total">{{ total|money }}</p>
+    <a href="{{ url_for('customer.seats', show_id=show.id, seats=seats) }}">Change seats</a>
+  </aside>
+</div>
+{% endblock %}

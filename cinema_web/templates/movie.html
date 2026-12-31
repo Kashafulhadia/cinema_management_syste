@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "macros.html" import poster with context %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block content %}
+<article class="movie">
+  {{ poster(movie) }}
+  <div>
+    <h1>{{ movie.title }}</h1>
+    <p class="facts"><span class="score">{{ movie.score }}</span><span>{{ movie.genre }}</span><span>{{ movie.duration_text }}</span><span class="rating">{{ movie.certificate }}</span></p>
+    <p class="lead">{{ movie.description }}</p>
+    <h2>Choose a time</h2>
+    {% for day, shows in days %}
+    <h3>{{ day|day }}</h3>
+    <ul class="times">{% for show in shows %}<li><a href="{{ url_for('customer.seats', show_id=show.id) }}"><strong>{{ show.starts_at|clock }}</strong><span>{{ show.hall.name }}</span><span>{{ show.price|money }}</span></a></li>{% endfor %}</ul>
+    {% else %}<p class="muted">{{ text }}.</p>{% endfor %}
+  </div>
+</article>
+{% endblock %}

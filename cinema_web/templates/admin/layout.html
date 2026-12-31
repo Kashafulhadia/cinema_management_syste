@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "macros.html" import token with context %}
+{% block content %}
+<nav class="days" aria-label="Admin">{% for name, label in (('overview','Overview'),('movies','Movies'),('halls','Halls'),('shows','Shows and seats'),('bookings','Bookings')) %}<a href="{{ url_for('admin.' ~ name) }}"{% if request.endpoint == 'admin.' ~ name %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+{% block admin %}{% endblock %}
+{% endblock %}

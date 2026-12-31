@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% from "macros.html" import legend %}
+{% block title %}Choose seats{% endblock %}
+{% block content %}
+<h1>{{ show.movie.title }}</h1>
+<p class="muted">{{ show.starts_at|day }}, {{ show.starts_at|clock }}, {{ show.hall.name }} hall. Choose up to {{ MAX_SEATS }} seats.</p>
+<form class="seating" action="{{ url_for('customer.payment', show_id=show.id) }}" data-max="{{ MAX_SEATS }}">
+  <div class="hall">
+    <div class="screen">Screen</div>
+    <div class="rows cols-{{ show.hall.cols }}">
+    {% for row in rows %}<div class="row"><span class="letter">{{ row[0].name[0] }}</span>{% for seat in row %}<label class="seat {{ seat.status }}{{ ' vip' if seat.is_vip }}{{ ' after-aisle' if seat.after_aisle }}"><input type="checkbox" name="seats" value="{{ seat.name }}" data-price="{{ seat.price }}" data-view="{{ seat.view }}" aria-label="Seat {{ seat.name }}{{ ', VIP' if seat.is_vip }}, {{ seat.price|money }}, {{ seat.status }}"{% if seat.status != 'available' %} disabled{% elif seat.name in chosen %} checked{% endif %}><span>{{ seat.name[1:] }}</span></label>{% endfor %}</div>
+    {% endfor %}
+    </div>
+    {{ legend(['Available', 'VIP', 'Selected', 'Booked', 'Closed']) }}
+  </div>
+  <aside class="panel choice">
+    <h2>Your seats</h2>
+    <p id="chosen" class="chosen" aria-live="polite">Tap a seat to choose it.</p>
+    <p id="view" class="muted"></p>
+    <p class="muted">Standard {{ show.price|money }}{% if show.hall.vip_rows %}, VIP {{ rows[-1][0].price|money }}{% endif %}</p>
+    <p id="total" class="total"></p>
+    <button class="button wide">Continue to payment</button>
+  </aside>
+</form>
+{% endblock %}

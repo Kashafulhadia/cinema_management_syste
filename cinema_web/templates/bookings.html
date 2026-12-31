@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "macros.html" import status with context %}
+{% block title %}My bookings{% endblock %}
+{% block content %}
+<h1>My bookings</h1>
+<form class="search"><label for="code">Find by booking ID</label><input id="code" name="code" placeholder="CN-00012" maxlength="12" value="{{ code }}"><button class="button">Find booking</button></form>
+{% if bookings %}
+<div class="table"><table>
+  <thead><tr><th>Booking ID</th><th>Movie</th><th>Date and time</th><th>Seats</th><th>Total</th><th>Status</th><th><span class="hidden">Actions</span></th></tr></thead>
+  <tbody>{% for b in bookings %}<tr>
+    <td>{{ b.code }}</td><td><strong>{{ b.show.movie.title }}</strong></td><td>{{ b.show.starts_at|day }}<br>{{ b.show.starts_at|clock }}</td><td>{{ b.seats_text }}</td><td>{{ b.total|money }}</td><td>{{ status(b) }}</td>
+    <td class="buttons"><a class="button plain small" href="{{ url_for('customer.ticket', booking_id=b.id) }}">Ticket</a>{% if can_cancel(b) %} <a class="button danger small" href="{{ url_for('customer.cancel', booking_id=b.id) }}">Cancel</a>{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p>You have no bookings yet. <a href="{{ url_for('customer.showtimes') }}">Choose a show</a> to book your first seats.</p>{% endif %}
+<p class="hint">Refunds: everything a day or more before the show, 75% up to 3 hours before and 50% up to 1 hour before.</p>
+{% endblock %}

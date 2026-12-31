@@ -1,0 +1,8 @@
+{% extends "admin/layout.html" %}{% from "macros.html" import token with context %}{% block title %}Admin shows{% endblock %}
+{% block admin %}
+<div class="head"><h1>Shows</h1><a class="button" href="{{ url_for('admin.edit_show') }}">Add show</a></div>
+<p class="muted">A show that was ever booked cannot be edited, only cancelled.</p>
+<div class="table"><table><thead><tr><th>Movie</th><th>Date and time</th><th>Hall</th><th>Price</th><th>Booked</th><th><span class="hidden">Actions</span></th></tr></thead>
+<tbody>{% for s in shows %}<tr><td><strong>{{ s.movie.title }}</strong></td><td>{{ s.starts_at|day }}<br>{{ s.starts_at|clock }}</td><td>{{ s.hall.name }}</td><td>{{ s.price|money }}</td><td>{{ booked[s.id] }}/{{ s.hall.seats|length }}</td>
+<td class="buttons"><a class="button plain small" href="{{ url_for('admin.seats', show_id=s.id) }}">Seats</a> <a class="button plain small" href="{{ url_for('admin.edit_show', show_id=s.id) }}">Edit</a> <form method="post" action="{{ url_for('admin.cancel_show', show_id=s.id) }}" data-confirm="Cancel this show? Everyone who booked gets a full refund.">{{ token() }}<button class="button danger small">Cancel show</button></form></td></tr>{% else %}<tr><td colspan="6">No upcoming shows. Add one so customers can book.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

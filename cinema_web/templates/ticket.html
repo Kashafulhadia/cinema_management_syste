@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% from "macros.html" import poster, status with context %}
+{% block title %}Ticket {{ booking.code }}{% endblock %}
+{% block content %}
+<h1>Your ticket</h1>
+<p>{% if booking.is_active %}Show this ticket at the entrance.{% else %}This booking is cancelled and no longer valid. Refund: {{ booking.refund|money }}.{% endif %}</p>
+<article class="ticket{{ ' void' if not booking.is_active }}">
+  {{ poster(booking.show.movie) }}
+  <div class="body">
+    <h2>{{ booking.show.movie.title }}</h2>
+    <dl>
+      <div><dt>Date</dt><dd>{{ booking.show.starts_at|day }}</dd></div><div><dt>Time</dt><dd>{{ booking.show.starts_at|clock }}</dd></div>
+      <div><dt>Hall</dt><dd>{{ booking.show.hall.name }}</dd></div><div><dt>Seats</dt><dd>{{ booking.seats_text }}</dd></div>
+      <div><dt>Name</dt><dd>{{ booking.user.full_name }}</dd></div><div><dt>Payment</dt><dd>{{ booking.payment or 'Not recorded' }}</dd></div>
+    </dl>
+  </div>
+  <div class="stub"><span class="code">{{ booking.code }}</span><span class="total">{{ booking.total|money }}</span>{{ status(booking) }}</div>
+</article>
+<p class="actions no-print">
+  <button class="button" type="button" data-print>Print or save as PDF</button>
+  <a class="button plain" href="{{ url_for('customer.bookings') }}">My bookings</a>
+  {% if can_cancel %}<a class="button danger" href="{{ url_for('customer.cancel', booking_id=booking.id) }}">Cancel booking</a>{% endif %}
+</p>
+{% endblock %}

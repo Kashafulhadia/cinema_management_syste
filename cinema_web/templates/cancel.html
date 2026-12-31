@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "macros.html" import token with context %}
+{% block title %}Cancel booking{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Cancel booking {{ booking.code }}?</h1>
+  <p>{{ booking.show.movie.title }}, seats {{ booking.seats_text }}.</p>
+  <p>Refund: <strong>{{ refund|money }}</strong> of the {{ booking.total|money }} paid.</p>
+  <form method="post" class="actions">{{ token() }}<input type="hidden" name="refund" value="{{ refund }}">
+    <button class="button danger">Cancel booking</button><a class="button plain" href="{{ url_for('customer.ticket', booking_id=booking.id) }}">Keep booking</a></form>
+</section>
+{% endblock %}

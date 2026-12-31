@@ -1,0 +1,16 @@
+{% macro token() %}<input type="hidden" name="form_token" value="{{ form_token() }}">{% endmacro %}
+
+{% macro poster(movie) %}{% if movie.poster %}<img class="poster" src="{{ url_for('poster', name=movie.poster) }}" alt="" loading="lazy">{% else %}<span class="poster empty">{{ movie.title }}</span>{% endif %}{% endmacro %}
+
+{% macro movie_card(movie, text) %}
+<li><a class="card" href="{{ url_for('customer.movie', movie_id=movie.id) }}">
+  {{ poster(movie) }}
+  <strong>{{ movie.title }}</strong>
+  <span class="muted">{{ movie.genre }}, {{ movie.duration_text }}</span>
+  <span class="when">{{ text }}</span>
+</a></li>
+{% endmacro %}
+
+{% macro status(booking) %}<span class="status {{ 'on' if booking.is_active else 'off' }}">{{ booking.status }}</span>{% endmacro %}
+
+{% macro legend(names) %}<ul class="legend">{% for name in names %}<li><i class="seat {{ name|lower }}"></i>{{ name }}</li>{% endfor %}</ul>{% endmacro %}

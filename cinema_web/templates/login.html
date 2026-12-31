@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "macros.html" import token with context %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Sign in</h1>
+  <form method="post">{{ token() }}
+    <label for="username">Username</label><input id="username" name="username" value="{{ username }}" autocomplete="username" maxlength="40" required>
+    <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+    <button class="button wide">Sign in</button>
+  </form>
+  <p>New here? <a href="{{ url_for('auth.signup') }}">Create an account</a></p>
+  <p class="hint">To look around, use the demo customer: ali, password cinema123.</p>
+</section>
+{% endblock %}

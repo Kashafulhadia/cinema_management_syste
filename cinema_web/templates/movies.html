@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "macros.html" import movie_card with context %}
+{% block title %}Movies{% endblock %}
+{% block content %}
+<h1>Movies</h1>
+<form class="search" role="search">
+  <label for="search">Title or genre</label>
+  <input id="search" name="search" type="search" value="{{ search }}" maxlength="60"><button class="button">Search</button>
+</form>
+<ul class="cards">{% for movie in movies %}{{ movie_card(movie, texts[movie.id]) }}{% else %}
+<li class="muted">Nothing matches "{{ search }}". <a href="{{ url_for('customer.movies') }}">Show all movies</a></li>{% endfor %}</ul>
+{% endblock %}

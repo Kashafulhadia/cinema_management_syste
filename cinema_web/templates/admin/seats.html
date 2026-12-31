@@ -1,0 +1,9 @@
+{% extends "admin/layout.html" %}{% from "macros.html" import token, legend with context %}{% block title %}Seats{% endblock %}
+{% block admin %}
+<h1>Seats</h1><p class="muted">{{ show.label }}. Click a green seat to close it, or a grey seat to open it again.</p>
+<form method="post" class="hall">{{ token() }}
+  <div class="screen">Screen</div>
+  <div class="rows cols-{{ show.hall.cols }}">{% for row in rows %}<div class="row"><span class="letter">{{ row[0].name[0] }}</span>{% for seat in row %}<button name="seat" value="{{ seat.name }}" class="seat {{ seat.status }}{{ ' after-aisle' if seat.after_aisle }}" aria-label="Seat {{ seat.name }}, {{ seat.status }}"{{ ' disabled' if seat.status == 'booked' }}><span>{{ seat.name[1:] }}</span></button>{% endfor %}</div>{% endfor %}</div>
+  {{ legend(['Available', 'Booked', 'Closed']) }}
+</form>
+{% endblock %}

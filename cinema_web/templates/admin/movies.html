@@ -1,0 +1,7 @@
+{% extends "admin/layout.html" %}{% from "macros.html" import token with context %}{% block title %}Admin movies{% endblock %}
+{% block admin %}
+<div class="head"><h1>Movies</h1><a class="button" href="{{ url_for('admin.edit_movie') }}">Add movie</a></div>
+<div class="table"><table><thead><tr><th>Title</th><th>Genre</th><th>Duration</th><th>Age rating</th><th>Rating</th><th><span class="hidden">Actions</span></th></tr></thead>
+<tbody>{% for m in movies %}<tr><td><strong>{{ m.title }}</strong></td><td>{{ m.genre }}</td><td>{{ m.duration_text }}</td><td>{{ m.certificate }}</td><td>{{ m.score }}</td>
+<td class="buttons"><a class="button plain small" href="{{ url_for('admin.edit_movie', movie_id=m.id) }}">Edit</a> <form method="post" action="{{ url_for('admin.delete_movie', movie_id=m.id) }}" data-confirm="Delete {{ m.title }}? Old bookings keep their details.">{{ token() }}<button class="button danger small">Delete</button></form></td></tr>{% else %}<tr><td colspan="6">No movies yet. Add the first one.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
