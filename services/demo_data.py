@@ -58,7 +58,7 @@ def load_demo_data(cinema):
 
 
 def run_demo():
-    cinema = Cinema("Star Cinema")
+    cinema = Cinema("CINEORA")
     load_demo_data(cinema)
     reports = ReportGenerator(cinema)
     ali = cinema.find_customer("0300-1234567")

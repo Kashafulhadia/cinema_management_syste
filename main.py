@@ -1,6 +1,6 @@
 """
-Cinema Management System
-========================
+Cinema Management System (CINEORA)
+==================================
 Course  : Object Oriented Programming
 Language: Python 3.8 or newer (only built-in libraries are used)
 
@@ -30,7 +30,7 @@ def main(argv=None):
         run_demo()
         return 0
 
-    cinema = Cinema("Star Cinema")
+    cinema = Cinema("CINEORA")
     ui = ConsoleUI(cinema)
     try:
         if ui.store.exists() and ask_yes_no(f"Saved data found in '{DATA_FILE}'. Load it?"):

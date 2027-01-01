@@ -1,4 +1,4 @@
-# Cinema Management System
+# Cinema Management System (CINEORA)
 
 A console program for a cinema: movies, halls, shows, customers, ticket booking, refunds,
 coupons, loyalty points, reports and saving to a file. Object Oriented Programming project.
@@ -59,3 +59,16 @@ On Render:
 - Environment variables: `SECRET_KEY` and `ADMIN_PASSWORD` (both required)
 
 On the free plan the saved data is erased when the service restarts, and the sample data is added again.
+
+## One-file version with separate pages
+
+- `cinema_management_system.py` has all the logic in one file, with the OOP concept written at each place.
+- `database.py` saves and reads the data. All SQL is there.
+- `pages/` has one file for each page of the website. `posters/` has the movie pictures.
+
+Run it, then open http://127.0.0.1:8000:
+
+    python -m pip install -r requirements.txt
+    python cinema_management_system.py            the website
+    python cinema_management_system.py --demo     every OOP concept in the terminal
+    python cinema_management_system.py --test     the self tests
