@@ -7,6 +7,7 @@ from flask import Blueprint, flash, g, redirect, render_template, request, sessi
 from cinema.config import MAX_SEATS_PER_BOOKING
 from cinema.logic import (BookingError, CardPayment, CashPayment, CinemaError, PaymentError, PaymentMethod,
                           Show, ValidationError, WalletPayment)
+from .hall_scene import HallScene
 from .seat_rows import seat_rows
 from .security import login_required
 
@@ -64,7 +65,7 @@ def _open_show(show_id: int) -> Show:
 def seats(show_id: int) -> str:
     show = _open_show(show_id)
     return render_template("seats.html", show=show, rows=seat_rows(g.services.catalog, show),
-                           chosen=request.args.getlist("seats"))
+                           chosen=request.args.getlist("seats"), scene=HallScene(show).to_dict())
 
 
 def _check_seats(show: Show, chosen: list[str]) -> None:

@@ -42,6 +42,7 @@ pages/home_page.py           Home                 Class / Object, Property
 pages/movies_page.py         Movies, one movie    Class / Object, Property
 pages/showtimes_page.py      Show times           Aggregation
 pages/seats_page.py          Seat map             Aggregation, Exception handling
+pages/hall_scene.py          3D hall              Class / Object, Aggregation, Composition
 pages/payment_page.py        Payment              Abstraction, Inheritance, Polymorphism
 pages/ticket_page.py         Ticket               Encapsulation, Aggregation, Property
 pages/my_bookings_page.py    My bookings, cancel  Encapsulation, Exception handling
@@ -833,13 +834,26 @@ class Services:
 # SECTION 16 : THE VIEW FROM A SEAT (class and object + property)
 # =============================================================================
 # Works out what a customer sees from a seat. The distances are approximate.
-# Page: pages/seats_page.py
+# Pages: pages/seats_page.py, pages/hall_scene.py (the 3D hall)
 # The hall in metres.
 SEAT_WIDTH, ROW_DEPTH, STEP = 1.05, 1.45, .36       # chair to chair, row to row, and how much a row is raised
 AISLE = 1.1                                         # the path in the middle
 FIRST_ROW = 5.3 + ROW_DEPTH / 2                     # from the screen to the first row
+SCREEN_SHAPE = 2.1                                  # the width of the cinema screen divided by its height
+SCREEN_BOTTOM = 1.0
 EYE_HEIGHT = 1.35
 CENTER_PART = .34                                   # the middle third of a row counts as the center
+
+
+# UI: the size of the room and the screen in the 3D hall.
+class HallSize:
+    """The size of the room and its screen. A hall with more seats gets a larger screen."""
+
+    def __init__(self, hall: Hall) -> None:
+        self.half_width = (hall.cols * SEAT_WIDTH + AISLE) / 2 + 1.2
+        self.screen_half = self.half_width * .88
+        self.screen_top = SCREEN_BOTTOM + self.screen_half * 2 / SCREEN_SHAPE
+        self.height = max(hall.rows * STEP + 3.2, self.screen_top + .5)
 
 
 # [OOP: CLASS AND OBJECT] One object is the view from one seat.

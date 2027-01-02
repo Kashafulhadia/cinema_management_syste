@@ -1,4 +1,6 @@
 """Tests for the web app: python -m unittest cinema_web.tests.test_web"""
+import html
+import json
 import os
 import re
 import shutil
@@ -70,6 +72,18 @@ class PublicPages(WebTest):
         self.assertGreater(len(names), 10)
         for name in names:
             with self.client.get(name) as answer:
+                self.assertEqual(answer.status_code, 200)
+
+    def test_the_3d_hall_has_every_chair_of_the_hall(self):
+        page = self.client.get(f"/shows/{self.first_show()}/seats").text
+        scene = json.loads(html.unescape(re.search(r'data-hall="([^"]+)"', page)[1]))
+        boxes = re.findall(r'name="seats" value="(\w+)"', page)
+        self.assertEqual([chair["seat"] for chair in scene["chairs"]], boxes)
+        self.assertTrue(all(abs(chair["x"]) < scene["halfWidth"] for chair in scene["chairs"]))
+        self.assertTrue(all(scene["back"] < chair["y"] < scene["front"] for chair in scene["chairs"]))
+        self.assertGreater(scene["rows"][-1]["floor"], scene["rows"][0]["floor"])
+        for name in ("hall3d.js", "three.module.min.js"):
+            with self.client.get(f"/static/{name}") as answer:
                 self.assertEqual(answer.status_code, 200)
 
     def test_missing_pages(self):

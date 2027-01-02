@@ -72,3 +72,8 @@ Run it, then open http://127.0.0.1:8000:
     python cinema_management_system.py            the website
     python cinema_management_system.py --demo     every OOP concept in the terminal
     python cinema_management_system.py --test     the self tests
+
+## The 3D hall on the website
+
+`hall_scene.py` (Python) works out where every chair, step and wall stands. `static/hall3d.js` draws it in the
+browser with Three.js (`three.module.min.js`, version 0.170, MIT licence). Without 3D the simple map is shown.

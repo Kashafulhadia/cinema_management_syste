@@ -1,9 +1,19 @@
 {% extends "base.html" %}{% from "macros.html" import legend %}
 {% block title %}Choose seats{% endblock %}
 {% block content %}
-<h1>{{ show.movie.title }}</h1>
+<div class="head"><h1>{{ show.movie.title }}</h1><button id="switch" class="button plain small" type="button" hidden>Simple map</button></div>
 <p class="muted">{{ show.starts_at|day }}, {{ show.starts_at|clock }}, {{ show.hall.name }} hall. Choose up to {{ MAX_SEATS }} seats.</p>
 <form class="seating" action="{{ url_for('customer.payment', show_id=show.id) }}" data-max="{{ MAX_SEATS }}">
+  <div class="hall3d" data-hall="{{ scene|tojson|forceescape }}" data-poster="{{ url_for('poster', name=show.movie.poster) if show.movie.poster }}" hidden>
+    <div class="hall3d-frame"><canvas class="hall3d-picture" tabindex="0" role="img" aria-label="The hall in 3D. Arrow keys turn it. To choose seats with the keyboard, use the simple map."></canvas></div>
+    <div class="hall3d-buttons">
+      {% for name, label in (('back','Back row'),('side','Side'),('screen','Screen'),('top','Top')) %}<button class="button plain small" type="button" data-look="{{ name }}">{{ label }}</button>{% endfor %}
+      <span class="hall3d-gap"></span>
+      {% for name, sign, label in (('left','⟲','Turn left'),('right','⟳','Turn right'),('out','−','Zoom out'),('in','+','Zoom in')) %}<button class="button plain small" type="button" data-do="{{ name }}" aria-label="{{ label }}">{{ sign }}</button>{% endfor %}
+    </div>
+    <p class="hall3d-hint muted" role="status">Drag to turn, scroll or pinch to zoom, click a chair to choose it.</p>
+    {{ legend(['Available', 'Selected', 'Booked', 'Closed']) }}
+  </div>
   <div class="hall">
     <div class="screen">Screen</div>
     <div class="rows cols-{{ show.hall.cols }}">
@@ -15,10 +25,13 @@
   <aside class="panel choice">
     <h2>Your seats</h2>
     <p id="chosen" class="chosen" aria-live="polite">Tap a seat to choose it.</p>
+    <figure class="only-3d" hidden><div hidden><figcaption>Your view from this seat</figcaption><canvas id="preview"></canvas></div></figure>
     <p id="view" class="muted"></p>
     <p class="muted">Standard {{ show.price|money }}{% if show.hall.vip_rows %}, VIP {{ rows[-1][0].price|money }}{% endif %}</p>
     <p id="total" class="total"></p>
-    <button class="button wide">Continue to payment</button>
+    <button id="sit" class="button plain wide only-3d" type="button" hidden disabled>View from your seat</button>
+    <button class="button wide" data-next>Continue to payment</button>
   </aside>
 </form>
+<script type="module" src="{{ url_for('static', filename='hall3d.js') }}"></script>
 {% endblock %}

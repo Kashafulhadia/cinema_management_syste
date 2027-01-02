@@ -79,6 +79,13 @@ main > h2:first-child { margin-top: 0; }
 .seat:not(.booked):hover { filter: brightness(1.15); }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 22px; color: var(--muted); font-size: .9rem; } .legend li { display: flex; align-items: center; gap: 7px; } .legend .seat { width: 18px; height: 18px; cursor: default; border-radius: 5px 5px 3px 3px; }
 
+/* the 3D hall */
+.hall3d { min-width: 0; } .hall3d-frame { height: clamp(320px, 62vh, 640px); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #080016; }
+.hall3d-picture { display: block; cursor: grab; touch-action: none; } .hall3d-picture.on-chair { cursor: pointer; } .hall3d-picture.dragging { cursor: grabbing; }
+.hall3d-picture:focus-visible { outline: 3px solid var(--star); outline-offset: -3px; }
+.hall3d-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .hall3d-gap { flex: 1; } .hall3d-hint { margin: 12px 0 0; min-height: 1.6em; } .hall3d-hint.problem { color: var(--error); }
+.choice figure { margin: 0 0 10px; } .choice figcaption { color: var(--lime); font-weight: 600; font-size: .9rem; margin-bottom: 6px; } #preview { display: block; width: 100%; aspect-ratio: 5 / 3; border-radius: 8px; }
+
 /* payment and ticket */
 .two { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: start; } .summary .poster { width: 110px; margin-bottom: 14px; }
 .methods { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 10px; } .methods legend { margin-bottom: 10px; font-weight: 600; } .methods label { margin: 0; flex: 1; position: relative; } .methods input { position: absolute; inset: 0; opacity: 0; height: 100%; cursor: pointer; }
@@ -98,6 +105,7 @@ main > h2:first-child { margin-top: 0; }
   .top { gap: 6px 16px; } .top nav { order: 3; width: 100%; gap: 20px; overflow-x: auto; } .who { display: none; }
   .hero { background: linear-gradient(0deg, var(--bg), #10002baa 60%, #10002b55), url("img/sign_in.webp") 72% center / cover; }
   .cards { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; } .schedule a { grid-template-columns: 40px 1fr auto; gap: 4px 12px; } .schedule .poster { grid-row: span 2; } .schedule .what { grid-column: 2 / -1; grid-row: 2; } .schedule .price { grid-column: 3; grid-row: 1; }
+  .hall3d-frame { height: min(86vw, 62vh); } .hall3d-gap { flex: none; width: 100%; height: 0; }
   .ticket { grid-template-columns: 1fr; } .ticket .poster { height: 180px; } .stub { border-left: 0; border-top: 3px dashed #b79fe0; }
   .row { gap: 3px; } .seat { font-size: .68rem; } .letter { width: 13px; }
 }

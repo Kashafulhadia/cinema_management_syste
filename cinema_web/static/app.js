@@ -5,7 +5,7 @@ function setUpSeats(form) {
   const most = Number(form.dataset.max);
   const boxes = [...form.querySelectorAll('input[name="seats"]')];
   const [chosen, total, view] = ["chosen", "total", "view"].map((id) => document.getElementById(id));
-  const button = form.querySelector("button");
+  const button = form.querySelector("[data-next]");
 
   function refresh() {
     const seats = boxes.filter((box) => box.checked);
